@@ -27,7 +27,7 @@ const mapRokuKey = (subtype: string): string => {
 export const generateJavaCode = (page: PageFlow): string => {
   const methodName = page.name.toLowerCase().replace(/\s+/g, '') || 'fullAppFlow';
 
-  let code = `public static void ${methodName}(RokuClient roku, String apiKey, Map<String, String> validationPrompts) throws Exception {\n`;
+  let code = `public static void ${methodName}(RokuClient roku, Map<String, String> validationPrompts) throws Exception {\n`;
   code += `    step("Validate ${page.name} Screen");\n`;
   code += `    List<Path> stepShots = new ArrayList<>();\n\n`;
 
@@ -51,7 +51,7 @@ export const generateJavaCode = (page: PageFlow): string => {
       }
 
       case ActionType.CAPTURE:
-        code += `    stepShots.add(captureAndValidate(roku, "${step.value}", apiKey, validationPrompts.getOrDefault("${step.value}", "Validate ${step.value}")));\n`;
+        code += `    stepShots.add(captureAndValidate(roku, "${step.value}", validationPrompts.getOrDefault("${step.value}", "Validate ${step.value}")));\n`;
         break;
 
       case ActionType.STEP: {
@@ -182,7 +182,7 @@ public class ${className} {
         roku.press(key, times);
     }
 
-    private static Path captureAndValidate(RokuClient roku, String stepName, String apiKey, String prompt) throws Exception {
+    private static Path captureAndValidate(RokuClient roku, String stepName, String prompt) throws Exception {
         Path dir = Path.of("screenshots");
         Files.createDirectories(dir);
 
@@ -191,7 +191,7 @@ public class ${className} {
         Path imagePath = dir.resolve(System.currentTimeMillis() + "_" + safe + ".png");
         Files.write(imagePath, imageBytes);
 
-        boolean valid = validateWithVisionApi(imagePath, apiKey, prompt);
+        boolean valid = validateWithVisionApi(imagePath, prompt);
         if (!valid) {
             throw new AssertionError("Validation failed for step: " + stepName + " using prompt: " + prompt);
         }
@@ -199,10 +199,8 @@ public class ${className} {
         return imagePath;
     }
 
-    private static boolean validateWithVisionApi(Path imagePath, String apiKey, String prompt) throws Exception {
-        if (apiKey == null || apiKey.isBlank()) {
-            throw new IllegalArgumentException("API key is required for screenshot validation");
-        }
+    private static boolean validateWithVisionApi(Path imagePath, String prompt) throws Exception {
+        String apiKey = resolveApiKey();
 
         String imageBase64 = Base64.getEncoder().encodeToString(Files.readAllBytes(imagePath));
         String payload = "{" +
@@ -230,6 +228,21 @@ public class ${className} {
 
         String body = response.body().toLowerCase();
         return body.contains("pass") || body.contains("valid") || body.contains("true");
+    }
+
+
+    private static String resolveApiKey() {
+        String openAi = System.getenv("OPENAI_API_KEY");
+        if (openAi != null && !openAi.isBlank()) {
+            return openAi.trim();
+        }
+
+        String gemini = System.getenv("GEMINI_API_KEY");
+        if (gemini != null && !gemini.isBlank()) {
+            return gemini.trim();
+        }
+
+        throw new IllegalArgumentException("Missing API key: set OPENAI_API_KEY or GEMINI_API_KEY in environment");
     }
 
     private static String escapeJson(String value) {
