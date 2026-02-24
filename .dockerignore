@@ -1,0 +1,10 @@
+target/
+screenshots/
+.git/
+.idea/
+*.iml
+.DS_Store
+node_modules/
+web-trigger/node_modules/
+*.log
+.env

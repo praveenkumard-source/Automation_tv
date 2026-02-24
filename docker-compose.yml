@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  android-automation:
+    build: .
+    container_name: android-automation
+    network_mode: "host" # Recommended for local ADB access
+    # network_mode: "host" # Recommended for local ADB access
+    network_mode: "host"
+    volumes:
+    volumes:
+      - ./src/test/resources/config.json:/app/src/test/resources/config.json
+      - ./src:/app/src
+      - ${HOST_APK_DIR:-./input}:/app/input       # Map host folder containing APKs
+      - ${HOST_RESULTS_DIR:-./output}:/app/output # Map host folder for results
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
