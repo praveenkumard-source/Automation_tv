@@ -1,0 +1,61 @@
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="GrayTV Automation Suite" parallel="tests" thread-count="2"
+       verbose="1">
+
+<!--     FIRST: KWTX / CompareApp -->
+<!--    <test name="GrayTV KWTX Run">-->
+<!--        <parameter name="kwtxApkPath"-->
+<!--                   value="C:\GrayTV\apks\graytv_kwtx.apk\kwtx-graymedia-prod-release_v1.16.apk"/>-->
+<!--        <parameter name="kwtxPackage"-->
+<!--                   value="com.quickplay.app.graymedia.kwtx"/>-->
+
+<!--        <classes>-->
+<!--            <class name="Runner.CompareApp"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--     SECOND: WANF / CompareAppANF -->
+    <test name="GrayTV WANF Run">
+        <parameter name="wanfApkPath"
+                   value="C:\GrayTV\apks\graytv_wanf.apk\wanf-graymedia-prod-release_v1.16.apk"/>
+        <parameter name="wanfPackage"
+                   value="com.quickplay.app.graymedia.wanf"/>
+        <classes>
+            <class name="Runner.CompareAppANF"/>
+        </classes>
+    </test>
+
+    <!-- ROKU -->
+<!--    <test name="Roku Suite">-->
+<!--        <classes>-->
+<!--            <class name="Runner.CompareRokuApp"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--     FIRE TV -->
+<!--    <test name="FireTV Sanity">-->
+<!--        <parameter name="fireApkPath"-->
+<!--                   value="C:\GrayTV\apks\graytv_kwtxfire.apk\kwtx-graymedia-prod-release_v1.16.apk"/>-->
+<!--        <parameter name="firePackage"-->
+<!--                   value="com.quickplay.app.graymedia.kwtx"/>-->
+
+<!--        <classes>-->
+<!--            <class name="Runner.CompareFireTVSanity"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--    <test name="FireTV WANF Sanity">-->
+<!--        <parameter name="wanffireApkPath"-->
+<!--                   value="C:\GrayTV\apks\graytv_wanffire.apk\wanf-graymedia-prod-release_v1.16.apk"/>-->
+<!--        <parameter name="wanffirePackage"-->
+<!--                   value="com.quickplay.app.graymedia.wanf"/>-->
+
+<!--        <classes>-->
+<!--            <class name="Runner.CompareFireTVANFSanity"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+
+</suite>

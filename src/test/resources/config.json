@@ -1,0 +1,9 @@
+{
+    "ANDROID_TV_UDID": "",
+    "APK_PATH": "/app/input",
+    "PACKAGE_NAME": "",
+    "APPIUM_URL": "",
+    "SS_CAPTURE_FOLDER": "/app/output",
+    "ADB_PATH": "",
+    "APPIUM_JS_PATH": ""
+}
