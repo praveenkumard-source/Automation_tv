@@ -58,50 +58,13 @@ public class DriverManager {
     }
 
     public static String getUdid() {
-        // If accessed before driver start, try to detect
-        if (ANDROID_TV_UDID.isEmpty()) {
-            try {
-                ANDROID_TV_UDID = getConnectedDevice();
-            } catch (Exception e) {
-                // In Docker, auto-detection fails if not connected.
-                // We should NOT fallback to a random IP.
-                // Let it remain empty so the runner knows it's missing.
-                System.err.println("⚠️ Automatic device detection failed: " + e.getMessage());
-            }
+        if (ANDROID_TV_UDID == null || ANDROID_TV_UDID.isEmpty()) {
+            throw new RuntimeException("❌ UDID is not set! In Remote Architecture, you must provide ANDROID_TV_UDID via ConfigLoader.");
         }
         return ANDROID_TV_UDID;
     }
 
     private static String getConnectedDevice() throws Exception {
-        System.out.println("🔍 Detecting connected ADB devices...");
-        
-        String adbCommand = "adb";
-        String userHome = System.getProperty("user.home");
-        String specificAdbPath = userHome + "/Library/Android/sdk/platform-tools/adb";
-        
-        if (new File(specificAdbPath).exists()) {
-            adbCommand = specificAdbPath;
-        }
-
-        Process process = Runtime.getRuntime().exec(adbCommand + " devices");
-        java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(process.getInputStream()));
-        String line;
-        String deviceId = "";
-        
-        while ((line = reader.readLine()) != null) {
-            if (line.endsWith("device")) {
-                deviceId = line.split("\\s+")[0];
-                // Prefer the first one found
-                break;
-            }
-        }
-        reader.close();
-
-        if (deviceId.isEmpty()) {
-            throw new RuntimeException("❌ No ADB device found! Please connect a device or start an emulator.");
-        }
-        
-        System.out.println("✅ Found Device: " + deviceId);
-        return deviceId;
+        throw new RuntimeException("❌ Local ADB Auto-Detection is disabled in Remote Architecture.");
     }
 }

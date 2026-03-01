@@ -91,11 +91,8 @@ public class AppLauncher {
         while (attempts < MAX_RETRIES && !splashVisible) {
 
             // Start app
-            // Use the centralized ADB command path
-            String adbPath = Appinstaller.getAdbCommand();
-
-            new ProcessBuilder(adbPath, "-s", udid, "shell", "am", "start", "-n", fullActivityName)
-                    .start();
+            // Use native Appium capabilities to launch the app without requiring insecure adb_shell server flags
+            driver.activateApp(packageName);
 
             Thread.sleep(1000);
 

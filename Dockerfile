@@ -10,16 +10,8 @@ RUN apt-get update && apt-get install -y \
     maven \
     unzip \
     nodejs \
-    android-tools-adb \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Appium and Driver (Critical for Automation)
-RUN npm install -g appium && \
-    appium driver install uiautomator2
-
-# Set Android HOME (Standard path on Debian/Ubuntu for android-tools-adb)
-ENV ANDROID_HOME=/usr/lib/android-sdk
-ENV PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools
 
 # Set up work directory
 WORKDIR /app

@@ -2,7 +2,7 @@ const express = require('express');
 const { spawn } = require('child_process');
 const path = require('path');
 const app = express();
-const port = 4000;
+const port = parseInt(process.env.PORT) || 4000;
 const cors = require('cors');
 
 app.use(cors());
@@ -10,13 +10,16 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/api/run-tv-automation', (req, res) => {
-    const { udid } = req.body;
+    const { udid, appiumUrl } = req.body;
     console.log(`Received request to start automation for device: ${udid || 'default'}`);
 
     // Build maven command
     const args = ['test', '-Dtest=AndroidTVOnlyRunner'];
     if (udid) {
         args.push(`-DANDROID_TV_UDID=${udid}`);
+    }
+    if (appiumUrl) {
+        args.push(`-DAPPIUM_URL=${appiumUrl}`);
     }
 
     const mvnProcess = spawn('mvn', args, {
